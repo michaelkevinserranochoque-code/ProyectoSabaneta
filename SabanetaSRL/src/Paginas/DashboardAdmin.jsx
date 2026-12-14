@@ -963,20 +963,31 @@ const DashboardAdmin = () => {
                                                         value={ped.estado}
                                                         disabled={ped.estado === 'entregado'}
                                                         onClick={(e) => e.stopPropagation()}
-                                                        onChange={(e) => handleCambiarEstadoPedido(e, ped.id_pedido, e.target.value)} // mantén el nombre de tu función onChange actual
+                                                        onChange={(e) => handleCambiarEstadoPedido(e, ped.id_pedido, e.target.value)} 
                                                         title={
                                                             ped.estado === 'entregado'
                                                                 ? 'Pedido confirmado (no se puede modificar)'
                                                                 : 'Cambiar estado del pedido'
                                                         }
                                                         style={{
-                                                            /* conserva tus estilos actuales y agrega estas dos líneas: */
+                                                            backgroundColor: ped.estado === 'entregado' ? '#dcfce7' : '#fef3c7',
+                                                            color: ped.estado === 'entregado' ? '#166534' : '#92400e',
+                                                            border: ped.estado === 'entregado' ? '1.5px solid #22c55e' : '1.5px solid #f59e0b',
+                                                            padding: '0.35rem 0.7rem',
+                                                            borderRadius: '9999px',
+                                                            fontSize: '0.8rem',
+                                                            fontWeight: '700',
                                                             cursor: ped.estado === 'entregado' ? 'not-allowed' : 'pointer',
-                                                            opacity: ped.estado === 'entregado' ? 0.8 : 1,
+                                                            opacity: 1,
+                                                            outline: 'none'
                                                         }}
                                                     >
-                                                        <option value="pendiente">⏳ Pendiente</option>
-                                                        <option value="entregado">✅ Entregado</option>
+                                                        <option value="pendiente" style={{ backgroundColor: '#ffffff', color: '#92400e', fontWeight: '700' }}>
+                                                            ⏳ Pendiente
+                                                        </option>
+                                                        <option value="entregado" style={{ backgroundColor: '#ffffff', color: '#166534', fontWeight: '700' }}>
+                                                            ✅ Entregado
+                                                        </option>
                                                     </select>
                                                 </td>
                                                 <td style={{ padding: '0.85rem 1rem', textAlign: 'center' }}>
@@ -1007,7 +1018,7 @@ const DashboardAdmin = () => {
                                                                 : 'Eliminar pedido'
                                                         }
                                                         style={{
-                                                            background: ped.estado === 'entregado' ? '#94a3b8' : '#dc3545',
+                                                            background: ped.estado === 'entregado' ? '#15f501' : '#dc3545',
                                                             color: '#ffffff',
                                                             border: 'none',
                                                             padding: '0.4rem 0.75rem',
