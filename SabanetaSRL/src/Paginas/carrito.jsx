@@ -3,7 +3,7 @@ import { useCarrito } from './carritoContext.jsx';
 import { useAuth } from '../Roles/AuthContext.jsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import './Carrito.css';
+import './carrito.css';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
