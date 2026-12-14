@@ -177,7 +177,8 @@ const DashboardAdmin = () => {
         const finalY = doc.lastAutoTable.finalY + 10;
         doc.setFillColor(241, 245, 249);
         doc.setDrawColor(203, 213, 225);
-        doc.roundedRect(118, finalY - 5, 78, 15, 2, 2, 'FD');
+        doc.roundedRect(118, finalY - 5, 78, 15, 2,
+             2, 'FD');
 
         doc.setFontSize(12);
         doc.setFont('helvetica', 'bold');
@@ -984,23 +985,26 @@ const DashboardAdmin = () => {
                                                     >
                                                         📄 PDF
                                                     </button>
+                                                    <button
+                                                    type="button"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleEliminarPedido(pedido.id_pedido);
+                                                    }}
+                                                    style={{
+                                                        backgroundColor: '#dc3545',
+                                                        color: '#fff',
+                                                        border: 'none',
+                                                        padding: '8px 14px',
+                                                        borderRadius: '6px',
+                                                        cursor: 'pointer',
+                                                        marginLeft: '8px',
+                                                        fontWeight: 'bold',
+                                                    }}
+                                                >
+                                                    Eliminar
+                                                </button>
                                                 </td>
-                                                <button
-                                                        type="button"
-                                                        onClick={() => handleEliminarPedido(pedido.id_pedido)}
-                                                        style={{
-                                                            backgroundColor: '#dc3545',
-                                                            color: '#fff',
-                                                            border: 'none',
-                                                            padding: '8px 14px',
-                                                            borderRadius: '6px',
-                                                            cursor: 'pointer',
-                                                            marginLeft: '8px',
-                                                            fontWeight: 'bold',
-                                                        }}
-                                                    >
-                                                        Eliminar
-                                                    </button>
                                             </tr>
                                         ))}
                                     </tbody>
