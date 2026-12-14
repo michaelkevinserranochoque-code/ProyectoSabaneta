@@ -984,7 +984,8 @@ const DashboardAdmin = () => {
                                                     >
                                                         📄 PDF
                                                     </button>
-                                                     <button
+                                                </td>
+                                                <button
                                                         type="button"
                                                         onClick={() => handleEliminarPedido(pedido.id_pedido)}
                                                         style={{
@@ -1000,7 +1001,6 @@ const DashboardAdmin = () => {
                                                     >
                                                         Eliminar
                                                     </button>
-                                                </td>
                                             </tr>
                                         ))}
                                     </tbody>
