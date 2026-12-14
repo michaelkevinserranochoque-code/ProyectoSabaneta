@@ -738,35 +738,60 @@ def actualizar_estado_pedido(id_pedido):
 
     try:
         conexion = mysql.connector.connect(**db_config)
-        cursor = conexion.cursor()
+        cursor = conexion.cursor(dictionary=True)
 
-        if nuevo_estado == "entregado":
-            cursor.execute(
-                "UPDATE pedido SET estado = 'entregado', fecha_despacho = NOW() WHERE id_pedido = %s",
-                (id_pedido,),
-            )
-        else:
-            cursor.execute(
-                "UPDATE pedido SET estado = 'pendiente', fecha_despacho = NULL WHERE id_pedido = %s",
-                (id_pedido,),
-            )
+        # Verificar si el pedido ya fue entregado
+        cursor.execute("SELECT estado FROM pedido WHERE id_pedido = %s", (id_pedido,))
+        pedido_actual = cursor.fetchone()
+
+        if not pedido_actual:
+            cursor.close()
+            conexion.close()
+            return jsonify({"error": "Pedido no encontrado"}), 404
+
+        if pedido_actual["estado"] == "entregado":
+            cursor.close()
+            conexion.close()
+            return jsonify({"error": "Este pedido ya está entregado y confirmado; no se puede cambiar su estado."}), 400
+
+        cursor.execute(
+            "UPDATE pedido SET estado = 'entregado', fecha_despacho = NOW() WHERE id_pedido = %s",
+            (id_pedido,),
+        )
 
         conexion.commit()
         cursor.close()
         conexion.close()
-        return jsonify({"mensaje": f"Pedido actualizado a {nuevo_estado}"}), 200
+        return jsonify({"mensaje": "Pedido confirmado como entregado"}), 200
     except Exception as e:
         print("Error en PUT Estado Pedido:", str(e))
         return jsonify({"error": str(e)}), 500
+
 
 @app.route("/api/Pedidos/<int:id_pedido>", methods=["DELETE"])
 @admin_required()
 def eliminar_pedido(id_pedido):
     try:
         conexion = mysql.connector.connect(**db_config)
-        cursor = conexion.cursor()
+        cursor = conexion.cursor(dictionary=True)
+
+        # Verificar que no esté entregado antes de borrar
+        cursor.execute("SELECT estado FROM pedido WHERE id_pedido = %s", (id_pedido,))
+        pedido_actual = cursor.fetchone()
+
+        if not pedido_actual:
+            cursor.close()
+            conexion.close()
+            return jsonify({"error": "Pedido no encontrado"}), 404
+
+        if pedido_actual["estado"] == "entregado":
+            cursor.close()
+            conexion.close()
+            return jsonify({"error": "No se puede eliminar un pedido que ya fue entregado."}), 400
+
         cursor.execute("DELETE FROM pedido_detalle WHERE id_pedido = %s", (id_pedido,))
         cursor.execute("DELETE FROM pedido WHERE id_pedido = %s", (id_pedido,))
+
         conexion.commit()
         cursor.close()
         conexion.close()

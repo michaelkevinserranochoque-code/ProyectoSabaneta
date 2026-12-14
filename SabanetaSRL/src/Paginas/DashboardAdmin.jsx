@@ -87,6 +87,11 @@ const DashboardAdmin = () => {
   const handleEliminarPedido = async (e, pedido) => {
     if (e) e.stopPropagation();
 
+    if (pedido.estado === 'entregado') {
+        alert('Este pedido ya fue entregado y confirmado, no se puede eliminar.');
+        return;
+    }
+
     const codigoPedido = formatearCodigo(pedido.id_pedido);
     const confirmar = window.confirm(`¿Estás seguro de eliminar el pedido ${codigoPedido}? Esta acción no se puede deshacer.`);
     if (!confirmar) return;
@@ -102,10 +107,8 @@ const DashboardAdmin = () => {
             throw new Error(data.error || 'No se pudo eliminar el pedido');
         }
 
-        // Actualiza la lista real del componente (pedidosAdmin)
         setPedidosAdmin((prev) => prev.filter((p) => p.id_pedido !== pedido.id_pedido));
 
-        // Si ese pedido estaba abierto en el detalle, lo cierra
         if (pedidoSeleccionado?.id_pedido === pedido.id_pedido) {
             setPedidoSeleccionado(null);
         }
@@ -958,17 +961,18 @@ const DashboardAdmin = () => {
                                                 <td style={{ padding: '0.85rem 1rem' }}>
                                                     <select
                                                         value={ped.estado}
+                                                        disabled={ped.estado === 'entregado'}
                                                         onClick={(e) => e.stopPropagation()}
-                                                        onChange={(e) => handleCambiarEstadoPedido(e, ped.id_pedido, e.target.value)}
+                                                        onChange={(e) => handleCambiarEstadoPedido(e, ped.id_pedido, e.target.value)} // mantén el nombre de tu función onChange actual
+                                                        title={
+                                                            ped.estado === 'entregado'
+                                                                ? 'Pedido confirmado (no se puede modificar)'
+                                                                : 'Cambiar estado del pedido'
+                                                        }
                                                         style={{
-                                                            padding: '0.35rem 0.75rem',
-                                                            borderRadius: '20px',
-                                                            fontWeight: '700',
-                                                            fontSize: '0.82rem',
-                                                            border: '1px solid #cbd5e1',
-                                                            cursor: 'pointer',
-                                                            background: ped.estado === 'entregado' ? '#dcfce7' : '#fef3c7',
-                                                            color: ped.estado === 'entregado' ? '#166534' : '#92400e'
+                                                            /* conserva tus estilos actuales y agrega estas dos líneas: */
+                                                            cursor: ped.estado === 'entregado' ? 'not-allowed' : 'pointer',
+                                                            opacity: ped.estado === 'entregado' ? 0.8 : 1,
                                                         }}
                                                     >
                                                         <option value="pendiente">⏳ Pendiente</option>
@@ -994,24 +998,29 @@ const DashboardAdmin = () => {
                                                         📄 PDF
                                                     </button>
                                                     <button
-                                                    type="button"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        handleEliminarPedido(e, ped);
-                                                    }}
-                                                    style={{
-                                                        backgroundColor: '#dc3545',
-                                                        color: '#fff',
-                                                        border: 'none',
-                                                        padding: '8px 14px',
-                                                        borderRadius: '6px',
-                                                        cursor: 'pointer',
-                                                        marginLeft: '8px',
-                                                        fontWeight: 'bold',
-                                                    }}
-                                                >
-                                                    Eliminar
-                                                </button>
+                                                        type="button"
+                                                        disabled={ped.estado === 'entregado'}
+                                                        onClick={(e) => handleEliminarPedido(e, ped)}
+                                                        title={
+                                                            ped.estado === 'entregado'
+                                                                ? 'No se puede eliminar un pedido entregado'
+                                                                : 'Eliminar pedido'
+                                                        }
+                                                        style={{
+                                                            background: ped.estado === 'entregado' ? '#94a3b8' : '#dc3545',
+                                                            color: '#ffffff',
+                                                            border: 'none',
+                                                            padding: '0.4rem 0.75rem',
+                                                            borderRadius: '6px',
+                                                            fontSize: '0.8rem',
+                                                            fontWeight: '700',
+                                                            cursor: ped.estado === 'entregado' ? 'not-allowed' : 'pointer',
+                                                            opacity: ped.estado === 'entregado' ? 0.65 : 1,
+                                                            marginLeft: '8px'
+                                                        }}
+                                                    >
+                                                        {ped.estado === 'entregado' ? '🔒 Confirmado' : '🗑️ Eliminar'}
+                                                    </button>
                                                 </td>
                                             </tr>
                                         ))}
