@@ -1018,7 +1018,7 @@ const DashboardAdmin = () => {
                                                                 : 'Eliminar pedido'
                                                         }
                                                         style={{
-                                                            background: ped.estado === 'entregado' ? '#a5f19e' : '#dc3545',
+                                                            background: ped.estado === 'entregado' ? '#8dce87' : '#dc3545',
                                                             color: '#ffffff',
                                                             border: 'none',
                                                             padding: '0.4rem 0.75rem',
