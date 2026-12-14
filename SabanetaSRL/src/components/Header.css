@@ -1,0 +1,218 @@
+/* Header Fijo / Navbar Superior */
+.main-navbar-header {
+  width: 100%;
+  background: #181818;
+  border-bottom: 1px solid #2b2b2b;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Contenedor Centrado */
+.navbar-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo y Marca */
+.navbar-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+
+.navbar-logo-img {
+  height: 42px !important;
+  max-height: 42px !important;
+  width: auto !important;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.navbar-logo-link:hover .navbar-logo-img {
+  transform: scale(1.05);
+}
+
+.navbar-brand-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+/* Enlaces del Nav */
+.navbar-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-item {
+  color: #bbbbbb;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.4rem 0.2rem;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: #ffffff;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #e63946;
+  transition: width 0.25s ease;
+}
+
+.nav-item:hover::after, .nav-item.active::after {
+  width: 100%;
+}
+
+/* Badge especial para Panel Admin */
+.admin-badge-link {
+  color: #e63946 !important;
+  background: rgba(230, 57, 70, 0.1);
+  padding: 0.4rem 0.8rem !important;
+  border-radius: 6px;
+  border: 1px solid rgba(230, 57, 70, 0.25);
+}
+
+.admin-badge-link::after {
+  display: none;
+}
+
+.admin-badge-link:hover {
+  background: rgba(230, 57, 70, 0.25);
+}
+
+/* Bloque de Usuario y Autenticación */
+.nav-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.user-badge {
+  background: #252525;
+  border: 1px solid #3a3a3a;
+  color: #2ecc71;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+.user-badge.admin {
+  color: #2ecc71;
+  border-color: rgba(46, 204, 113, 0.3);
+}
+
+.btn-nav-logout {
+  background: transparent;
+  border: 1px solid #444444;
+  color: #dddddd;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-nav-logout:hover {
+  background: #e63946;
+  border-color: #e63946;
+  color: #ffffff;
+}
+
+.btn-nav-login {
+  background: #e63946;
+  color: #ffffff;
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-nav-login:hover {
+  background: #d62828;
+}
+
+/* Botón Menú Hamburguesa (Móviles) */
+.mobile-toggle-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger-bar {
+  width: 100%;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Adaptación Responsiva Móvil */
+@media (max-width: 820px) {
+  .mobile-toggle-btn {
+    display: flex;
+  }
+
+  .navbar-brand-name {
+    font-size: 0.95rem;
+  }
+
+  .navbar-nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #181818;
+    border-bottom: 1px solid #2b2b2b;
+    flex-direction: column;
+    padding: 1.2rem;
+    gap: 1rem;
+    align-items: stretch;
+    box-sizing: border-box;
+    display: none;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .navbar-nav-links.show-mobile {
+    display: flex;
+  }
+
+  .nav-user-profile {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0.5rem;
+  }
+
+  .user-badge {
+    text-align: center;
+  }
+}

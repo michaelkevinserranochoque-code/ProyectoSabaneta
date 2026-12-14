@@ -1,0 +1,618 @@
+/* Layout Principal */
+.productos-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e293b;
+  background-color: #f1f5f9;
+  border-radius: 20px;
+}
+
+.loading-catalog-msg {
+  text-align: center;
+  color: #64748b;
+  margin-top: 3rem;
+  font-weight: 600;
+}
+
+/* Sección Principal (2 Columnas) */
+.main-product-section {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  align-items: stretch;
+}
+
+/* Visor Principal e Imágenes */
+.product-image-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-main-card {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 360px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.product-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.35);
+  z-index: 2;
+}
+
+.product-main-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.12));
+  transition: transform 0.3s ease;
+  cursor: zoom-in;
+}
+
+.product-main-img:hover {
+  transform: scale(1.06);
+}
+
+/* Carrusel de Miniaturas */
+.product-thumbnails-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 0.65rem;
+}
+
+.carousel-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: #e63946;
+  border-color: #e63946;
+  color: #ffffff;
+}
+
+.carousel-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.product-thumbnails-carousel {
+  overflow: hidden;
+  width: 100%;
+}
+
+.product-thumbnails-track {
+  display: flex;
+  gap: 10px;
+  transition: transform 0.3s ease;
+}
+
+.thumbnail-item {
+  min-width: 75px;
+  height: 65px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: all 0.2s ease;
+}
+
+.thumbnail-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thumbnail-item.active {
+  border-color: #e63946;
+  background: #fff1f2;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+}
+
+/* Tarjeta de Detalles Destacada */
+.product-details-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 2.2rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-subtitle-tag {
+  color: #e63946;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  padding: 0.25rem 0.9rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  align-self: center;
+}
+
+.product-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0.6rem 0 1.1rem 0;
+  text-align: center;
+}
+
+.product-price-box {
+  background: linear-gradient(to right, #f8fafc, #e2e8f0);
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #e63946;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  margin: 0 auto 1.4rem auto;
+  display: inline-block;
+  width: fit-content;
+}
+
+.promo-price-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.price-regular-strike {
+  text-decoration: line-through;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.product-price {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.promo-active-price {
+  color: #16a34a;
+}
+
+/* Caja de Especificaciones con Íconos (Destacado) */
+.product-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.6rem;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+}
+
+.spec-full {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #cbd5e1;
+}
+
+.spec-label {
+  font-weight: 700;
+  color: #334155;
+}
+
+.spec-value {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.price-green {
+  color: #16a34a;
+  font-weight: 800;
+}
+
+.stock-alert {
+  color: #e63946;
+  font-weight: 800;
+}
+
+/* Botones de Acción */
+.product-actions-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.btn-add-cart {
+  flex: 1;
+  background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+  color: #ffffff;
+  border: none;
+  padding: 0.95rem 1.5rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(230, 57, 70, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-add-cart:hover {
+  background: linear-gradient(135deg, #d62828 0%, #9b0e19 100%);
+  transform: translateY(-2px);
+}
+
+.btn-admin-shortcut {
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  padding: 0.95rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-admin-shortcut:hover {
+  background: #cbd5e1;
+}
+
+/* Divisor de Sección */
+.section-divider {
+  position: relative;
+  text-align: center;
+  margin: 3rem 0 2.2rem 0;
+}
+
+.section-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #cbd5e1;
+}
+
+.section-divider span {
+  position: relative;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 0.35rem 1.5rem;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+/* Grilla de Catálogo Inferior */
+.related-products-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.related-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.5rem;
+}
+
+/* TARJETA PROFESIONAL ESTILO FICHA CON ÍCONOS */
+.catalog-pro-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.catalog-pro-card:hover {
+  transform: translateY(-4px);
+  border-color: #e63946;
+  box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.14);
+}
+
+/* Encabezado Horizontal con Miniatura + Título */
+.catalog-pro-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.catalog-pro-thumb-box {
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid #cbd5e1;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.catalog-pro-thumb-box:hover {
+  border-color: #e63946;
+  transform: scale(1.04);
+}
+
+.catalog-pro-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.catalog-pro-title-area {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0.25rem;
+}
+
+.catalog-pro-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.catalog-pro-variant {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e63946;
+}
+
+.catalog-pro-promo-pill {
+  display: inline-block;
+  background: #fff1f2;
+  color: #e63946;
+  border: 1px solid #fecdd3;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  width: fit-content;
+  margin-top: 0.15rem;
+}
+
+/* Caja Gris Interior con Íconos */
+.catalog-pro-details-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.8rem;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.95rem;
+  font-size: 0.84rem;
+  color: #334155;
+  text-align: left;
+}
+
+.detail-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.detail-cell strong {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.detail-cell-full {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid #cbd5e1;
+}
+
+.detail-promo-prices {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.detail-price-strike {
+  text-decoration: line-through;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.detail-price-green {
+  color: #16a34a;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.detail-stock-low {
+  color: #e63946;
+  font-weight: 800;
+}
+
+/* Pie de Tarjeta con Botones */
+.catalog-pro-footer {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.btn-catalog-view {
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-catalog-view:hover {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+.btn-catalog-add {
+  flex: 1;
+  background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+  border: none;
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(230, 57, 70, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-catalog-add:hover {
+  background: linear-gradient(135deg, #d62828 0%, #9b0e19 100%);
+  transform: translateY(-1px);
+}
+
+/* Modal de Ampliación */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  position: relative;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  padding: 1.8rem;
+  border-radius: 16px;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+.modal-image {
+  max-width: 80vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  background: #e63946;
+  border-color: #e63946;
+  color: #ffffff;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .main-product-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .related-products-grid {
+    grid-template-columns: 1fr;
+  }
+}

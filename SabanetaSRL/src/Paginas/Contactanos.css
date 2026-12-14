@@ -1,0 +1,262 @@
+/* Layout Principal */
+.contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e1e1e;
+}
+
+/* Header */
+.contact-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.contact-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #181818;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.contact-tagline {
+  font-size: 1.1rem;
+  color: #e63946;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+}
+
+/* Grilla de 2 Columnas */
+.info-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Tarjetas Estilo Claro */
+.contact-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.8rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-card h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center; /* 👈 Títulos centrados */
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+  color: #181818;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.7rem;
+}
+
+/* Bloques de Misión y Visión */
+.card-block {
+  margin-bottom: 1.2rem;
+}
+
+.card-block:last-child {
+  margin-bottom: 0;
+}
+
+.card-block h3 {
+  font-size: 1.05rem;
+  color: #e63946;
+  margin: 0 0 0.4rem 0;
+}
+
+.card-block p, .history-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* Caja de Ubicación */
+.location-box {
+  margin-top: auto;
+  background: #f1f5f9;
+  border-left: 4px solid #e63946;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.location-box h4 {
+  margin: 0 0 0.3rem 0;
+  color: #181818;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.location-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* Tarjeta Full Width para Valores */
+.full-width-card {
+  margin-bottom: 1.5rem;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+}
+
+.value-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 1.2rem 1rem;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.value-item:hover {
+  transform: translateY(-3px);
+  border-color: #e63946;
+  box-shadow: 0 6px 16px rgba(230, 57, 70, 0.1);
+}
+
+.value-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.value-item h4 {
+  margin: 0 0 0.4rem 0;
+  color: #181818;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.value-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Sección Redes Sociales */
+.social-intro {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 1.2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #181818;
+  transition: all 0.25s ease;
+}
+
+.social-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #181818;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-info h3 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1rem;
+  color: #181818;
+}
+
+.social-info span {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Hover Específico por Red Social */
+.social-card.facebook:hover {
+  border-color: #1877f2;
+  background: rgba(24, 119, 242, 0.06);
+}
+.social-card.facebook:hover .social-icon-wrapper {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #ffffff;
+}
+
+.social-card.tiktok:hover {
+  border-color: #ff0050;
+  background: rgba(255, 0, 80, 0.06);
+}
+.social-card.tiktok:hover .social-icon-wrapper {
+  background: #ff0050;
+  border-color: #ff0050;
+  color: #ffffff;
+}
+
+.social-card.whatsapp:hover {
+  border-color: #25d366;
+  background: rgba(37, 211, 102, 0.08);
+}
+.social-card.whatsapp:hover .social-icon-wrapper {
+  background: #25d366;
+  border-color: #25d366;
+  color: #ffffff;
+}
+
+.social-card.email:hover {
+  border-color: #e63946;
+  background: rgba(230, 57, 70, 0.06);
+}
+.social-card.email:hover .social-icon-wrapper {
+  background: #e63946;
+  border-color: #e63946;
+  color: #ffffff;
+}
+
+/* Footer */
+.contact-footer {
+  text-align: center;
+  padding-top: 2rem;
+  margin-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* Adaptación Móvil */
+@media (max-width: 768px) {
+  .info-grid-2, .social-grid {
+    grid-template-columns: 1fr;
+  }
+}

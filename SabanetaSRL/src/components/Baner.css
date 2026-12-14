@@ -1,0 +1,108 @@
+/* Contenedor Principal del Banner */
+.hero-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1.5rem 1.5rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Bloque Interior Centrado */
+.hero-content {
+  max-width: 750px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Etiqueta "Importadora Sabaneta S.R.L." */
+.hero-welcome-badge {
+  display: inline-block;
+  background: rgba(230, 57, 70, 0.1);
+  color: #e63946;
+  border: 1px solid rgba(230, 57, 70, 0.25);
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Título Principal TOTY (en oscuro para que resalte sobre fondo blanco) */
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #181818;
+  margin: 0.2rem 0;
+  letter-spacing: 2px;
+}
+
+/* Subtítulo */
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: #555555;
+  margin: 0 0 1rem 0;
+}
+
+/* Botón Principal */
+.main-button-link {
+  text-decoration: none;
+}
+
+.main-button {
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.8rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.main-button:hover {
+  background-color: #d62828;
+  transform: translateY(-2px);
+}
+
+/* Contenedor del Logo */
+.hero-logo-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.3rem;
+}
+
+/* Imagen del Logo en Tamaño Pequeño y Controlado */
+.hero-logo-img {
+  width: auto !important;
+  height: 75px !important;
+  max-width: 140px !important;
+  max-height: 75px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+  transition: transform 0.25s ease;
+}
+
+.hero-logo-img:hover {
+  transform: scale(1.08);
+}
+
+/* Adaptación para teléfonos */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  .hero-logo-img {
+    height: 60px !important;
+    max-height: 60px !important;
+  }
+}
