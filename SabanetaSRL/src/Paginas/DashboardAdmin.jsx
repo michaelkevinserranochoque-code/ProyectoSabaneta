@@ -984,7 +984,22 @@ const DashboardAdmin = () => {
                                                     >
                                                         📄 PDF
                                                     </button>
-                                                    
+                                                     <button
+                                                        type="button"
+                                                        onClick={() => handleEliminarPedido(pedido.id_pedido)}
+                                                        style={{
+                                                            backgroundColor: '#dc3545',
+                                                            color: '#fff',
+                                                            border: 'none',
+                                                            padding: '8px 14px',
+                                                            borderRadius: '6px',
+                                                            cursor: 'pointer',
+                                                            marginLeft: '8px',
+                                                            fontWeight: 'bold',
+                                                        }}
+                                                    >
+                                                        Eliminar
+                                                    </button>
                                                 </td>
                                             </tr>
                                         ))}
@@ -1135,23 +1150,6 @@ const DashboardAdmin = () => {
                                 }}
                             >
                                 📄 Descargar PDF
-                            </button>
-                            
-                            <button
-                                type="button"
-                                onClick={() => handleEliminarPedido(pedido.id_pedido)}
-                                style={{
-                                    backgroundColor: '#dc3545',
-                                    color: '#fff',
-                                    border: 'none',
-                                    padding: '8px 14px',
-                                    borderRadius: '6px',
-                                    cursor: 'pointer',
-                                    marginLeft: '8px',
-                                    fontWeight: 'bold',
-                                }}
-                            >
-                                Eliminar
                             </button>
 
                             <button
