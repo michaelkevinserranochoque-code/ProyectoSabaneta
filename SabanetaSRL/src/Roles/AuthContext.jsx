@@ -21,8 +21,9 @@ export const AuthProvider = ({ children }) => {
     const login = async (credentials) => {
         setLoading(true);
         try {
-            const API_LOGIN_URL = 'http://localhost:5000/api/Login';
-
+            
+            const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+            const API_LOGIN_URL = `${API_BASE_URL}/api/Login`;
             const response = await fetch(API_LOGIN_URL, {
                 method: 'POST',
                 headers: {

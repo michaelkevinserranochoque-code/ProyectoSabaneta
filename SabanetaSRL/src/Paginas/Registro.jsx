@@ -34,7 +34,8 @@ const Registro = () => {
         setSuccessMessage(null);
 
         // La URL que obtuvimos de Insomnia
-        const API_REGISTRO_URL = 'http://localhost:5000/api/Registro'; 
+        const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const API_REGISTRO_URL = `${API_BASE_URL}/api/Registro`; 
 
         // 1. Preparar los datos que se enviarán a tu backend
         const userData = {
@@ -44,7 +45,7 @@ const Registro = () => {
             "correo": formData.correo,
             "contraseña": formData.contraseña,
             "telefono": formData.telefono,
-            "rol": 'client' // Asegúrate de que tu backend acepte 'rol' en español
+            "rol": 'cliente' // Asegúrate de que tu backend acepte 'rol' en español
         };
         //console.log("Datos a enviar:", userData);
         try {
