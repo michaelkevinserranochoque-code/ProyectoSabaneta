@@ -759,6 +759,21 @@ def actualizar_estado_pedido(id_pedido):
         print("Error en PUT Estado Pedido:", str(e))
         return jsonify({"error": str(e)}), 500
 
+@app.route("/api/Pedidos/<int:id_pedido>", methods=["DELETE"])
+@admin_required()
+def eliminar_pedido(id_pedido):
+    try:
+        conexion = mysql.connector.connect(**db_config)
+        cursor = conexion.cursor()
+        cursor.execute("DELETE FROM pedido_detalle WHERE id_pedido = %s", (id_pedido,))
+        cursor.execute("DELETE FROM pedido WHERE id_pedido = %s", (id_pedido,))
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+        return jsonify({"mensaje": "Pedido eliminado correctamente"}), 200
+    except Exception as e:
+        print("Error en DELETE Pedidos:", str(e))
+        return jsonify({"error": str(e)}), 500
 
 def iniciar_backup_automatico():
     zona_horaria = os.getenv("TZ", "America/La_Paz")

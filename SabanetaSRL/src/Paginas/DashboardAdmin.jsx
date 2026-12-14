@@ -84,23 +84,31 @@ const DashboardAdmin = () => {
     });
 
     // Volver a descargar el PDF de cualquier pedido desde Mis Pedidos
-    const handleEliminarPedido = async (idPedido) => {
-    const confirmar = window.confirm(`¿Estás seguro de eliminar el pedido #${idPedido}? Esta acción no se puede deshacer.`);
+  const handleEliminarPedido = async (e, pedido) => {
+    if (e) e.stopPropagation();
+
+    const codigoPedido = formatearCodigo(pedido.id_pedido);
+    const confirmar = window.confirm(`¿Estás seguro de eliminar el pedido ${codigoPedido}? Esta acción no se puede deshacer.`);
     if (!confirmar) return;
 
     try {
-        const response = await authFetch(`${API_BASE_URL}/api/Pedidos/${idPedido}`, {
+        const baseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+        const response = await authFetch(`${baseUrl}/api/Pedidos/${pedido.id_pedido}`, {
             method: 'DELETE',
         });
 
         const data = await response.json();
-
         if (!response.ok) {
             throw new Error(data.error || 'No se pudo eliminar el pedido');
         }
 
-        // Actualiza la lista en pantalla sin necesidad de recargar la página
-        setPedidos((prevPedidos) => prevPedidos.filter((p) => p.id_pedido !== idPedido));
+        // Actualiza la lista real del componente (pedidosAdmin)
+        setPedidosAdmin((prev) => prev.filter((p) => p.id_pedido !== pedido.id_pedido));
+
+        // Si ese pedido estaba abierto en el detalle, lo cierra
+        if (pedidoSeleccionado?.id_pedido === pedido.id_pedido) {
+            setPedidoSeleccionado(null);
+        }
     } catch (error) {
         console.error('Error al eliminar pedido:', error);
         alert(error.message || 'Ocurrió un error al eliminar el pedido.');
@@ -989,7 +997,7 @@ const DashboardAdmin = () => {
                                                     type="button"
                                                     onClick={(e) => {
                                                         e.stopPropagation();
-                                                        handleEliminarPedido(pedido.id_pedido);
+                                                        handleEliminarPedido(e, ped);
                                                     }}
                                                     style={{
                                                         backgroundColor: '#dc3545',
