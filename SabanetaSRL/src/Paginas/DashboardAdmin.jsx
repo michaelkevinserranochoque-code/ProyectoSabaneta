@@ -84,6 +84,28 @@ const DashboardAdmin = () => {
     });
 
     // Volver a descargar el PDF de cualquier pedido desde Mis Pedidos
+    const handleEliminarPedido = async (idPedido) => {
+    const confirmar = window.confirm(`¿Estás seguro de eliminar el pedido #${idPedido}? Esta acción no se puede deshacer.`);
+    if (!confirmar) return;
+
+    try {
+        const response = await authFetch(`${API_BASE_URL}/api/Pedidos/${idPedido}`, {
+            method: 'DELETE',
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'No se pudo eliminar el pedido');
+        }
+
+        // Actualiza la lista en pantalla sin necesidad de recargar la página
+        setPedidos((prevPedidos) => prevPedidos.filter((p) => p.id_pedido !== idPedido));
+    } catch (error) {
+        console.error('Error al eliminar pedido:', error);
+        alert(error.message || 'Ocurrió un error al eliminar el pedido.');
+    }
+};
     const handleDescargarPDFPedido = (e, pedido) => {
         if (e) e.stopPropagation();
 
@@ -1113,6 +1135,23 @@ const DashboardAdmin = () => {
                                 }}
                             >
                                 📄 Descargar PDF
+                            </button>
+                            
+                            <button
+                                type="button"
+                                onClick={() => handleEliminarPedido(pedido.id_pedido)}
+                                style={{
+                                    backgroundColor: '#dc3545',
+                                    color: '#fff',
+                                    border: 'none',
+                                    padding: '8px 14px',
+                                    borderRadius: '6px',
+                                    cursor: 'pointer',
+                                    marginLeft: '8px',
+                                    fontWeight: 'bold',
+                                }}
+                            >
+                                Eliminar
                             </button>
 
                             <button
