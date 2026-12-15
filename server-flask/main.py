@@ -20,25 +20,17 @@ from werkzeug.utils import secure_filename
 from backup_service import generar_backup_zip
 
 app = Flask(__name__)
-
-# Permite detectar correctamente HTTPS detrás de servidores en la nube (Railway/Render)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
-
-# Configuración de CORS (en producción puedes definir FRONTEND_URL con tu link de Vercel)
 frontend_url = os.getenv("FRONTEND_URL", "*")
 if frontend_url == "*":
     CORS(app)
 else:
     CORS(app, origins=[url.strip() for url in frontend_url.split(",")])
 
-app.config["JWT_SECRET_KEY"] = os.getenv(
-    "JWT_SECRET_KEY", "sabaneta_481184026_danitza_zeballos_prod_2026"
-)
+app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "sabaneta_481184026_danitza_zeballos_prod_2026")
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=8)
 jwt = JWTManager(app)
 
-
-# Decorador personalizado para exigir token válido + rol de administrador
 def admin_required():
     def wrapper(fn):
         @wraps(fn)
@@ -278,7 +270,6 @@ def crear_producto():
         cursor.close()
         conexion.close()
         return jsonify({"mensaje": "Producto guardado correctamente en la BD"}), 201
-
     except Exception as e:
         print("Error en POST Productos:", str(e))
         return jsonify({"error": str(e)}), 500
@@ -337,16 +328,16 @@ def obtener_promociones():
         return jsonify([]), 200
 
 
-@app.route("/api/Promociones", methods=["POST"])
+@app.route('/api/Promociones', methods=['POST'])
 @admin_required()
 def crear_promocion():
-    data = request.json
-    id_producto = data.get("id_producto")
-    porcentaje_descuento = float(data.get("porcentaje_descuento", 0))
-    precio_original = float(data.get("precio_original", 0))
-    fecha_ini = data.get("fecha_ini") or None
-    fecha_fin = data.get("fecha_fin") or None
-    stock = data.get("stock", 0)
+    data = request.get_json()
+    id_producto = data.get('id_producto')
+    porcentaje_descuento = float(data.get('porcentaje_descuento', 0))
+    precio_original = float(data.get('precio_original', 0))
+    fecha_ini = data.get('fecha_ini') or None
+    fecha_fin = data.get('fecha_fin') or None
+    stock = data.get('stock', 0)
 
     precio_descuento = round(precio_original * (1 - (porcentaje_descuento / 100)), 2)
 
@@ -355,15 +346,17 @@ def crear_promocion():
         cursor = conexion.cursor()
 
         query_promo = """
-            INSERT INTO promocion (descuento, fecha_ini, fecha_fin, id_producto, stock_del_producto)
-            VALUES (%s, COALESCE(%s, NOW()), %s, %s, %s)
+            INSERT INTO promocion (descuento, fecha_ini, fecha_fin, id_producto, stock_del_producto, porcentaje_descuento)
+            VALUES (%s, COALESCE(%s, NOW()), %s, %s, %s, %s)
         """
-        cursor.execute(query_promo, (precio_descuento, fecha_ini, fecha_fin, id_producto, stock))
+        cursor.execute(
+            query_promo,
+            (precio_descuento, fecha_ini, fecha_fin, id_producto, stock, int(round(porcentaje_descuento)))
+        )
 
         conexion.commit()
         cursor.close()
         conexion.close()
-
         return jsonify({"mensaje": "Promoción registrada exitosamente"}), 201
     except Exception as e:
         print("Error al crear promoción:", str(e))
